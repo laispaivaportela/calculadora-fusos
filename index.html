@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#b9a5d6">
+  <meta name="description" content="Calculadora de fusos horários, longitude e horários de viagem.">
+  <title>Calculadora de Fusos | Horas pelo mundo</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-mark" aria-hidden="true">◷</div>
+      <p class="eyebrow">TEMPO • GEOGRAFIA • MUNDO</p>
+      <h1>Horas pelo mundo</h1>
+      <p class="hero-subtitle">Uma calculadora para explorar fusos horários, comparar cidades e planejar viagens.</p>
+      <div class="hero-line"><span></span><span class="line-dot">✦</span><span></span></div>
+    </header>
+
+    <main>
+      <nav class="tabs" aria-label="Calculadoras">
+        <button class="tab-button active" data-tab="longitude">Longitude e UTC</button>
+        <button class="tab-button" data-tab="cidades">Comparar cidades</button>
+        <button class="tab-button" data-tab="viagem">Horário de chegada</button>
+      </nav>
+
+      <section class="panel active" id="panel-longitude">
+        <div class="section-heading">
+          <span class="section-kicker">01 / CÁLCULO GEOGRÁFICO</span>
+          <h2>Da longitude ao horário</h2>
+          <p>Compare o fuso teórico convencional com o horário solar médio calculado pela longitude.</p>
+        </div>
+        <div class="form-grid">
+          <label class="field full">
+            <span>Cidade (opcional)</span>
+            <select id="longitude-city">
+              <option value="">Escolha uma cidade ou informe a longitude</option>
+            </select>
+            <small>Ao escolher uma cidade, a longitude será preenchida automaticamente.</small>
+          </label>
+          <label class="field">
+            <span>Longitude em graus</span>
+            <input id="longitude-value" type="number" min="0" max="180" step="0.01" placeholder="Ex.: 38.5" value="38.5">
+          </label>
+          <label class="field">
+            <span>Hemisfério</span>
+            <select id="longitude-hemisphere">
+              <option value="W">Oeste de Greenwich (−)</option>
+              <option value="E">Leste de Greenwich (+)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Data e horário de referência em UTC</span>
+            <input id="longitude-datetime" type="datetime-local" value="2026-12-19T12:00">
+            <small>Informe o instante em UTC, não o horário local de uma cidade.</small>
+          </label>
+        </div>
+        <button class="primary-button" id="calculate-longitude">Calcular horário</button>
+        <div class="result-box" id="longitude-result" aria-live="polite">
+          <div class="result-placeholder">Os resultados dos dois métodos aparecerão aqui.</div>
+        </div>
+        <aside class="note">
+          <strong>Importante:</strong> o fuso civil oficial é definido por decisões políticas. A longitude permite estimar o horário solar, mas não determina o relógio oficial de uma cidade.
+        </aside>
+      </section>
+
+      <section class="panel" id="panel-cidades">
+        <div class="section-heading">
+          <span class="section-kicker">02 / CONVERSÃO ENTRE LOCAIS</span>
+          <h2>Que horas são lá?</h2>
+          <p>Informe o horário de uma cidade e descubra o horário correspondente em outra.</p>
+        </div>
+        <div class="form-grid">
+          <label class="field">
+            <span>Cidade de origem</span>
+            <select id="from-city"></select>
+          </label>
+          <label class="field">
+            <span>Cidade de destino</span>
+            <select id="to-city"></select>
+          </label>
+          <label class="field">
+            <span>Data e horário na origem</span>
+            <input id="city-datetime" type="datetime-local" value="2026-12-19T10:00">
+          </label>
+        </div>
+        <button class="primary-button" id="calculate-cities">Converter horário</button>
+        <div class="result-box" id="cities-result" aria-live="polite">
+          <div class="result-placeholder">O horário equivalente na cidade de destino aparecerá aqui.</div>
+        </div>
+        <p class="helper-text">Os horários oficiais são calculados com identificadores de fuso IANA e as regras de horário de verão disponíveis no navegador.</p>
+      </section>
+
+      <section class="panel" id="panel-viagem">
+        <div class="section-heading">
+          <span class="section-kicker">03 / PLANEJAMENTO DE VIAGEM</span>
+          <h2>Quando eu vou chegar?</h2>
+          <p>Calcule a data e a hora local de chegada considerando a duração do trajeto e os fusos das cidades.</p>
+        </div>
+        <div class="form-grid">
+          <label class="field">
+            <span>Cidade de partida</span>
+            <select id="departure-city"></select>
+          </label>
+          <label class="field">
+            <span>Cidade de chegada</span>
+            <select id="arrival-city"></select>
+          </label>
+          <label class="field">
+            <span>Data e horário local de partida</span>
+            <input id="departure-datetime" type="datetime-local" value="2026-12-19T10:00">
+          </label>
+          <label class="field">
+            <span>Duração da viagem — horas</span>
+            <input id="duration-hours" type="number" min="0" max="999" step="1" value="8">
+          </label>
+          <label class="field">
+            <span>Duração da viagem — minutos</span>
+            <input id="duration-minutes" type="number" min="0" max="59" step="1" value="0">
+          </label>
+        </div>
+        <button class="primary-button" id="calculate-trip">Calcular chegada</button>
+        <div class="result-box" id="trip-result" aria-live="polite">
+          <div class="result-placeholder">A previsão de chegada aparecerá aqui.</div>
+        </div>
+        <aside class="note">
+          A duração é tratada como tempo efetivamente transcorrido. O cálculo converte a partida local em um instante UTC, soma a duração e converte o resultado para o horário civil do destino.
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <p>Feito para estudar e explorar o tempo no mundo.</p>
+      <p class="footer-small">Os fusos podem mudar por decisão dos governos. Confira informações oficiais antes de viagens importantes.</p>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
